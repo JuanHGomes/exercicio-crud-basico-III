@@ -1,0 +1,15 @@
+services:
+  postgres-db:
+    image: postgres:16
+    container_name: postgres-crud
+    restart: always
+    environment:
+      POSTGRES_DB: usuario
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5432:5432"
+    volumes:
+      - my_data:/var/lib/postgresql/data
+volumes:
+  my_data:
